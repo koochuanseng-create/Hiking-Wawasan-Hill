@@ -5,9 +5,12 @@ Android-compatible version (no pandas / no zoneinfo dependency).
 """
 
 import json
+import ssl
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlencode
 from urllib.request import urlopen
+
+import certifi
 
 # ----------------------------------------------------------------------
 # Configuration
@@ -48,7 +51,8 @@ def fetch_forecast():
         "forecast_days": 2,
     }
     request_url = f"{url}?{urlencode(params, doseq=True)}"
-    with urlopen(request_url, timeout=20) as response:
+    ssl_context = ssl.create_default_context(cafile=certifi.where())
+    with urlopen(request_url, timeout=20, context=ssl_context) as response:
         return json.loads(response.read().decode("utf-8"))
 
 
