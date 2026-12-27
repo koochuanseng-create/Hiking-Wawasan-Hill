@@ -4,8 +4,10 @@ Wawasan Hill (Bukit Wawasan), Puchong, Selangor — Hiking Weather Advisor
 Android-compatible version (no pandas / no zoneinfo dependency).
 """
 
-import requests
+import json
 from datetime import datetime, timedelta, timezone
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 # ----------------------------------------------------------------------
 # Configuration
@@ -45,9 +47,9 @@ def fetch_forecast():
         "timeformat": "unixtime",
         "forecast_days": 2,
     }
-    r = requests.get(url, params=params, timeout=20)
-    r.raise_for_status()
-    return r.json()
+    request_url = f"{url}?{urlencode(params, doseq=True)}"
+    with urlopen(request_url, timeout=20) as response:
+        return json.loads(response.read().decode("utf-8"))
 
 
 def build_hourly_list(data):
