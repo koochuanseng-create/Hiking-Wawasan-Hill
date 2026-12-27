@@ -5,7 +5,8 @@ package.domain = org.puchong.hike
 source.dir = .
 source.include_exts = py,png,jpg,kv,atlas
 version = 1.0.0
-requirements = hostpython3==3.10.13,python3==3.10.13,kivy==2.3.1,requests==2.31.0
+requirements = python3,kivy==2.3.1,requests,urllib3,certifi,openssl,pyopenssl
+
 orientation = portrait
 fullscreen = 0
 
