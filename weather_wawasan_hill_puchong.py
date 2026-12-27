@@ -151,7 +151,7 @@ def generate_report():
 
     # ---- Daily rain summary ------------------------------------------
     day_prob = max((r["rain_prob"] for r in view), default=0.0)
-    day_mm = sum((r["rain_mm"] for r in view), default=0.0)
+    day_mm = sum((r["rain_mm"] for r in view), 0.0)
     add("-" * 58)
     add(f"DAY RAIN CHANCE (06:00–19:00): max {day_prob:.0f}% | total {day_mm:.1f} mm")
     if day_prob < 30:
