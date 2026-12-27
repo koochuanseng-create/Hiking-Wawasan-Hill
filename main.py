@@ -1,3 +1,5 @@
+from kivy.config import Config
+Config.set('graphics', 'multisamples', '0')
 import os
 import json
 import urllib.request
